@@ -1,0 +1,59 @@
+<section class="bg-[linear-gradient(120deg,#16a34a_0%,#22c55e_55%,#4ade80_100%)] py-6 text-white lg:py-10">
+  <div class="mx-auto w-full max-w-[1280px] px-4 sm:px-5">
+    <div class="mb-3.5 flex flex-wrap items-center gap-1.5 text-[13px] text-white/90 lg:text-[14px]">
+      <a class="text-white" routerLink="/">Home</a>
+      <span class="opacity-60">/</span>
+      <span>My Orders</span>
+    </div>
+    <h1 class="mb-1.5 text-[22px] font-bold lg:text-[34px]">My Orders</h1>
+    <p class="m-0 text-[14px] text-white/90 lg:text-base">Track everything you have ordered</p>
+  </div>
+</section>
+
+<div class="mx-auto w-full max-w-[1280px] px-4 pt-10 sm:px-5">
+  @if (showSuccess()) {
+    <div class="mb-4 rounded-[10px] border border-[#bbf7d0] bg-green-50 px-4 py-3 text-[14px] text-green-dark">Your order was placed successfully. Thank you for shopping with us.</div>
+  }
+
+  @if (loading()) {
+    <app-loader text="Loading your orders..." />
+  } @else if (orders().length === 0) {
+    <div class="rounded-card border border-dashed border-line bg-white px-5 py-[60px] text-center text-muted">
+      <h3 class="mb-2 text-[18px] font-bold text-ink">You have no orders yet</h3>
+      <p class="m-0">Your orders will show up here after you check out.</p>
+      <a routerLink="/products" class="mt-3.5 inline-flex items-center justify-center rounded-[10px] border border-green bg-green px-5 py-2.5 text-[15px] font-semibold text-white hover:border-green-dark hover:bg-green-dark">Start Shopping</a>
+    </div>
+  } @else {
+    @for (order of orders(); track order._id) {
+      <div class="mb-4 rounded-card border border-line bg-white p-4 lg:p-5">
+        <div class="mb-3 flex flex-col gap-2 border-b border-line pb-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <strong class="text-[15px]">Order #{{ order._id }}</strong>
+            <div class="text-[13px] text-muted">{{ order.createdAt ? order.createdAt.substring(0, 10) : '' }}</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-block rounded-full bg-[#f3f4f6] px-3 py-1 text-[12px] font-bold text-[#4b5563]">{{ order.paymentMethodType === 'cash' ? 'Cash on Delivery' : 'Paid Online' }}</span>
+            <span class="inline-block rounded-full px-3 py-1 text-[12px] font-bold" [class]="order.isPaid ? 'bg-green-100 text-green-dark' : 'bg-[#fff7ed] text-[#c2410c]'">
+              {{ order.isPaid ? 'Paid' : 'Not paid' }}
+            </span>
+            <span class="inline-block rounded-full px-3 py-1 text-[12px] font-bold" [class]="order.isDelivered ? 'bg-green-100 text-green-dark' : 'bg-[#f3f4f6] text-[#4b5563]'">
+              {{ order.isDelivered ? 'Delivered' : 'Processing' }}
+            </span>
+          </div>
+        </div>
+
+        @for (item of order.cartItems; track item._id) {
+          <div class="flex justify-between gap-3 py-1.5 text-[15px]">
+            <span>{{ item.product.title }} x{{ item.count }}</span>
+            <span class="whitespace-nowrap">{{ item.price * item.count }} EGP</span>
+          </div>
+        }
+
+        <div class="mt-2.5 flex justify-between border-t border-line pt-3.5 text-[17px] font-extrabold text-ink">
+          <span>Order total</span>
+          <span>{{ order.totalOrderPrice }} EGP</span>
+        </div>
+      </div>
+    }
+  }
+</div>

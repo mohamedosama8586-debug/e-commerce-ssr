@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/freshcart/browser",
+  "functions": {
+    "api/index.js": { "includeFiles": "dist/freshcart/server/**" }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
+}

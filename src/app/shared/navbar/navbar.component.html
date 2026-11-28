@@ -1,0 +1,141 @@
+<div class="hidden border-b border-line bg-white text-[14px] text-ink lg:block">
+  <div class="mx-auto flex h-10 w-full max-w-[1280px] items-center justify-between gap-4 px-5">
+    <div class="flex items-center gap-[18px]">
+      <span class="inline-flex items-center gap-1.5">
+        <svg class="text-green" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><path d="M16 8h4l3 3v5h-7V8z"></path><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+        Free Shipping on Orders 500 EGP
+      </span>
+      <span class="inline-flex items-center gap-1.5">
+        <svg class="text-green" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"></path></svg>
+        New Arrivals Daily
+      </span>
+    </div>
+
+    <div class="flex items-center gap-[18px]">
+      <a class="inline-flex items-center gap-1.5" href="tel:+18001234567">
+        <svg class="text-green" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"></path></svg>
+        +1 (800) 123-4567
+      </a>
+      <a class="inline-flex items-center gap-1.5" href="mailto:support@freshcart.com">
+        <svg class="text-green" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M2 7l10 6 10-6"></path></svg>
+        support&#64;freshcart.com
+      </a>
+      <span class="h-4 w-px bg-line"></span>
+      @if (auth.isLoggedIn()) {
+        <span>{{ auth.userName() }}</span>
+        <a class="cursor-pointer" href="javascript:void(0)" (click)="logout()">Logout</a>
+      } @else {
+        <a routerLink="/login">Sign In</a>
+        <a routerLink="/register">Sign Up</a>
+      }
+    </div>
+  </div>
+</div>
+
+<header class="sticky top-0 z-30 border-b border-line bg-white">
+  <div class="mx-auto flex h-16 w-full max-w-[1280px] items-center gap-3 px-4 lg:h-[72px] lg:gap-[22px] lg:px-5">
+    <button
+      class="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-line bg-white text-ink lg:hidden"
+      type="button"
+      aria-label="Menu"
+      (click)="toggleMenu()"
+    >
+      @if (menuOpen()) {
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+      } @else {
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      }
+    </button>
+
+    <a routerLink="/" class="flex items-center gap-2 text-[22px] font-extrabold tracking-[-0.6px] text-ink lg:text-[24px]">
+      <svg class="text-green" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1.6"></circle><circle cx="19" cy="21" r="1.6"></circle><path d="M2.5 3h2.2l2.6 12.4a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 7H6"></path></svg>
+      FreshCart
+    </a>
+
+    <form class="relative hidden max-w-[420px] flex-1 lg:block" (ngSubmit)="onSearch()">
+      <input
+        class="h-11 w-full rounded-full border border-line bg-white pl-[18px] pr-[52px] text-[14px] focus:border-green focus:outline-none focus:ring-[3px] focus:ring-green/15"
+        type="text"
+        name="search"
+        [ngModel]="search()" (ngModelChange)="search.set($event)"
+        placeholder="Search for products, brands and more..."
+      />
+      <button class="absolute right-[5px] top-[5px] flex h-[34px] w-[34px] items-center justify-center rounded-full bg-green text-white" type="submit" aria-label="Search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      </button>
+    </form>
+
+    <nav class="ml-1.5 hidden items-center gap-[22px] lg:flex">
+      <a class="text-[16px] font-medium text-ink hover:text-green" routerLink="/" routerLinkActive="text-green" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a class="text-[16px] font-medium text-ink hover:text-green" routerLink="/products" routerLinkActive="text-green">Shop</a>
+      <a class="text-[16px] font-medium text-ink hover:text-green" routerLink="/categories" routerLinkActive="text-green">Categories</a>
+      <a class="text-[16px] font-medium text-ink hover:text-green" routerLink="/brands" routerLinkActive="text-green">Brands</a>
+    </nav>
+
+    <div class="ml-auto hidden items-center gap-4 lg:flex">
+      <a routerLink="/wishlist" class="relative inline-flex h-[38px] w-[38px] items-center justify-center rounded-full text-ink hover:bg-green-50 hover:text-green" title="Wishlist">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+        @if (wishlist.count() > 0) {
+          <span class="absolute right-0 top-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-green px-1 text-[11px] font-bold text-white">{{ wishlist.count() }}</span>
+        }
+      </a>
+      <a routerLink="/cart" class="relative inline-flex h-[38px] w-[38px] items-center justify-center rounded-full text-ink hover:bg-green-50 hover:text-green" title="Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1.6"></circle><circle cx="19" cy="21" r="1.6"></circle><path d="M2.5 3h2.2l2.6 12.4a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 7H6"></path></svg>
+        @if (cart.count() > 0) {
+          <span class="absolute right-0 top-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-green px-1 text-[11px] font-bold text-white">{{ cart.count() }}</span>
+        }
+      </a>
+      @if (auth.isLoggedIn()) {
+        <a routerLink="/allorders" class="inline-flex items-center justify-center rounded-full border border-green bg-green px-5 py-2 text-[14px] font-semibold text-white transition hover:border-green-dark hover:bg-green-dark">My Orders</a>
+      } @else {
+        <a routerLink="/login" class="inline-flex items-center justify-center rounded-full border border-green bg-green px-5 py-2 text-[14px] font-semibold text-white transition hover:border-green-dark hover:bg-green-dark">Sign In</a>
+      }
+    </div>
+  </div>
+
+  @if (menuOpen()) {
+    <div class="border-t border-line bg-white pb-[18px] pt-3.5 shadow-[0_14px_24px_rgba(16,24,40,0.08)] lg:hidden">
+      <div class="mx-auto w-full max-w-[1280px] px-4">
+        <form class="relative mb-1.5 block" (ngSubmit)="onSearch()">
+          <input
+            class="h-11 w-full rounded-full border border-line bg-white pl-[18px] pr-[52px] text-[14px] focus:border-green focus:outline-none focus:ring-[3px] focus:ring-green/15"
+            type="text"
+            name="search"
+            [ngModel]="search()" (ngModelChange)="search.set($event)"
+            placeholder="Search for products, brands and more..."
+          />
+          <button class="absolute right-[5px] top-[5px] flex h-[34px] w-[34px] items-center justify-center rounded-full bg-green text-white" type="submit" aria-label="Search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          </button>
+        </form>
+
+        <nav class="flex flex-col">
+          <a class="border-b border-line py-3.5 text-[16px] font-medium text-ink" routerLink="/" routerLinkActive="text-green" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Home</a>
+          <a class="border-b border-line py-3.5 text-[16px] font-medium text-ink" routerLink="/products" routerLinkActive="text-green" (click)="closeMenu()">Shop</a>
+          <a class="border-b border-line py-3.5 text-[16px] font-medium text-ink" routerLink="/categories" routerLinkActive="text-green" (click)="closeMenu()">Categories</a>
+          <a class="border-b border-line py-3.5 text-[16px] font-medium text-ink" routerLink="/brands" routerLinkActive="text-green" (click)="closeMenu()">Brands</a>
+        </nav>
+
+        <div class="mt-4 flex flex-wrap gap-2.5">
+          <a routerLink="/wishlist" class="inline-flex flex-1 items-center justify-center gap-2 rounded-[10px] border border-green bg-white px-3.5 py-[7px] text-[14px] font-semibold text-green" (click)="closeMenu()">
+            Wishlist ({{ wishlist.count() }})
+          </a>
+          <a routerLink="/cart" class="inline-flex flex-1 items-center justify-center gap-2 rounded-[10px] border border-green bg-white px-3.5 py-[7px] text-[14px] font-semibold text-green" (click)="closeMenu()">
+            Cart ({{ cart.count() }})
+          </a>
+          @if (auth.isLoggedIn()) {
+            <a routerLink="/allorders" class="inline-flex flex-1 items-center justify-center rounded-[10px] border border-green bg-green px-3.5 py-[7px] text-[14px] font-semibold text-white" (click)="closeMenu()">My Orders</a>
+            <a href="javascript:void(0)" class="inline-flex flex-1 items-center justify-center rounded-[10px] border border-green bg-white px-3.5 py-[7px] text-[14px] font-semibold text-green" (click)="logout()">Logout</a>
+          } @else {
+            <a routerLink="/login" class="inline-flex flex-1 items-center justify-center rounded-[10px] border border-green bg-green px-3.5 py-[7px] text-[14px] font-semibold text-white" (click)="closeMenu()">Sign In</a>
+            <a routerLink="/register" class="inline-flex flex-1 items-center justify-center rounded-[10px] border border-green bg-white px-3.5 py-[7px] text-[14px] font-semibold text-green" (click)="closeMenu()">Sign Up</a>
+          }
+        </div>
+
+        @if (auth.isLoggedIn()) {
+          <div class="mt-3.5 text-[13px] text-muted">Signed in as {{ auth.userName() }}</div>
+        }
+      </div>
+    </div>
+  }
+</header>

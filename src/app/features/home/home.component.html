@@ -1,0 +1,141 @@
+<section class="relative overflow-hidden bg-[linear-gradient(120deg,#15803d_0%,#16a34a_45%,#22c55e_100%)] text-white">
+  <div class="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-8 px-4 pb-14 pt-9 sm:px-5 lg:grid-cols-[1.2fr_1fr] lg:gap-[30px] lg:pb-16 lg:pt-14">
+    <div>
+      <h1 class="mb-3 max-w-[480px] text-[26px] font-bold leading-tight lg:text-[40px]">{{ slides[currentSlide()].title }}</h1>
+      <p class="mb-6 text-[16px] text-white/90 lg:text-[18px]">{{ slides[currentSlide()].text }}</p>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <a routerLink="/products" class="inline-flex items-center justify-center rounded-[10px] border border-white bg-white px-5 py-2.5 text-[15px] font-semibold text-green hover:bg-green-50">Shop Now</a>
+        <a routerLink="/categories" class="inline-flex items-center justify-center rounded-[10px] border border-white/50 bg-white/10 px-5 py-2.5 text-[15px] font-semibold text-white hover:bg-white/20">Browse Categories</a>
+      </div>
+    </div>
+    <div class="hidden grid-cols-2 gap-3.5 sm:grid">
+      @for (image of heroImages(); track image) {
+        <img class="h-[150px] w-full rounded-[14px] border-[3px] border-white/35 bg-white object-cover" [src]="image" alt="Featured product" />
+      }
+    </div>
+  </div>
+
+  <div class="absolute bottom-[18px] left-0 right-0 flex justify-center gap-2">
+    @for (slide of slides; track $index) {
+      <button
+        class="h-[9px] cursor-pointer rounded-full border-0 p-0"
+        [class]="currentSlide() === $index ? 'w-6 bg-white' : 'w-[9px] bg-white/45'"
+        type="button"
+        (click)="currentSlide.set($index)"
+        aria-label="Slide"
+      ></button>
+    }
+  </div>
+</section>
+
+<section class="border-b border-line bg-white">
+  <div class="mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-3 px-4 py-[22px] sm:grid-cols-2 sm:px-5 lg:grid-cols-4 lg:gap-4">
+    <div class="flex items-center gap-3">
+      <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green-50 text-green">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><path d="M16 8h4l3 3v5h-7V8z"></path><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+      </div>
+      <div>
+        <h4 class="m-0 text-[15px] font-bold">Free Shipping</h4>
+        <p class="m-0 text-[13px] text-muted">On orders over 500 EGP</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green-50 text-green">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+      </div>
+      <div>
+        <h4 class="m-0 text-[15px] font-bold">Secure Payment</h4>
+        <p class="m-0 text-[13px] text-muted">100% secure transactions</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green-50 text-green">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>
+      </div>
+      <div>
+        <h4 class="m-0 text-[15px] font-bold">Easy Returns</h4>
+        <p class="m-0 text-[13px] text-muted">14-day return policy</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green-50 text-green">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+      </div>
+      <div>
+        <h4 class="m-0 text-[15px] font-bold">24/7 Support</h4>
+        <p class="m-0 text-[13px] text-muted">Dedicated support team</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto w-full max-w-[1280px] px-4 pt-10 sm:px-5">
+  <div class="mb-5 flex items-center justify-between gap-4">
+    <div>
+      <h2 class="m-0 text-[22px] font-bold lg:text-[28px]">Shop By Category</h2>
+      <p class="mb-0 mt-1 text-[15px] text-muted">Find what you need faster</p>
+    </div>
+    <a routerLink="/categories" class="inline-flex items-center gap-1 text-[15px] font-semibold text-green">View All Categories &rsaquo;</a>
+  </div>
+
+  <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-[repeat(auto-fill,minmax(150px,1fr))]">
+    @for (category of categories(); track category._id) {
+      <a class="rounded-card border border-line bg-white px-3.5 py-[18px] text-center transition hover:-translate-y-[3px] hover:shadow-[0_10px_24px_rgba(16,24,40,0.09)]" [routerLink]="['/categories', category._id]">
+        <img class="mx-auto mb-3 h-[86px] w-[86px] rounded-full bg-green-50 object-contain p-2" [src]="category.image" [alt]="category.name" loading="lazy" />
+        <h4 class="m-0 text-[15px] font-bold">{{ category.name }}</h4>
+      </a>
+    }
+  </div>
+</section>
+
+<section class="mx-auto w-full max-w-[1280px] px-4 sm:px-5">
+  <div class="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2">
+    <div class="relative flex min-h-[190px] flex-col justify-center gap-2 overflow-hidden rounded-2xl bg-[linear-gradient(120deg,#15803d,#22c55e)] p-6 text-white lg:p-8">
+      <span class="self-start rounded-full bg-white/20 px-2.5 py-1 text-[12px] font-bold">Deal of the Day</span>
+      <h3 class="m-0 text-[22px] font-bold lg:text-[26px]">Up to 40% off today</h3>
+      <p class="m-0 text-white/90">Grab the best offers before they are gone.</p>
+      <span class="self-start rounded-md bg-black/20 px-2.5 py-1 text-[13px] font-semibold">Use code: ORGANIC40</span>
+      <a routerLink="/products" class="mt-2 inline-flex items-center justify-center self-start rounded-[10px] border border-white bg-white px-3.5 py-[7px] text-[14px] font-semibold text-green hover:bg-green-50">Shop Now</a>
+    </div>
+    <div class="relative flex min-h-[190px] flex-col justify-center gap-2 overflow-hidden rounded-2xl bg-[linear-gradient(120deg,#c2410c,#f97316)] p-6 text-white lg:p-8">
+      <span class="self-start rounded-full bg-white/20 px-2.5 py-1 text-[12px] font-bold">New Arrivals</span>
+      <h3 class="m-0 text-[22px] font-bold lg:text-[26px]">Fresh picks every week</h3>
+      <p class="m-0 text-white/90">New products land in the store all the time.</p>
+      <span class="self-start rounded-md bg-black/20 px-2.5 py-1 text-[13px] font-semibold">Use code: FRESH25</span>
+      <a routerLink="/products" class="mt-2 inline-flex items-center justify-center self-start rounded-[10px] border border-white bg-white px-3.5 py-[7px] text-[14px] font-semibold text-green hover:bg-green-50">Explore Now</a>
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto w-full max-w-[1280px] px-4 pt-10 sm:px-5">
+  <div class="mb-5 flex items-center justify-between gap-4">
+    <div>
+      <h2 class="m-0 text-[22px] font-bold lg:text-[28px]">Featured Products</h2>
+      <p class="mb-0 mt-1 text-[15px] text-muted">Our best selling products right now</p>
+    </div>
+    <a routerLink="/products" class="inline-flex items-center gap-1 text-[15px] font-semibold text-green">View All Products &rsaquo;</a>
+  </div>
+
+  @if (loading()) {
+    <app-loader text="Loading products..." />
+  } @else {
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+      @for (product of products(); track product._id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+  }
+</section>
+
+<section class="mx-auto w-full max-w-[1280px] px-4 sm:px-5">
+  <div class="mt-11 grid grid-cols-1 gap-6 rounded-[18px] bg-[linear-gradient(120deg,#15803d,#22c55e)] p-6 text-white lg:grid-cols-[1.2fr_1fr] lg:p-9">
+    <div>
+      <h2 class="mb-1.5 text-[22px] font-bold lg:text-[26px]">Get the Freshest Updates Delivered Free</h2>
+      <p class="m-0 text-white/90">Weekly offers, new arrivals and member only deals.</p>
+    </div>
+    <form class="flex flex-col gap-2.5 sm:flex-row" (submit)="$event.preventDefault()">
+      <input class="h-12 flex-1 rounded-full border-0 px-[18px] text-[15px] text-ink" type="email" placeholder="Enter your email address" />
+      <button class="inline-flex items-center justify-center rounded-[10px] border border-white bg-white px-5 py-2.5 text-[15px] font-semibold text-green hover:bg-green-50" type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>

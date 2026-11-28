@@ -1,0 +1,9 @@
+<app-navbar />
+<main class="min-h-[60vh]">
+  <router-outlet />
+</main>
+<app-footer />
+
+@if (toast.message()) {
+  <div class="fixed bottom-7 left-1/2 z-[100] -translate-x-1/2 rounded-full bg-ink px-[22px] py-3 text-[14px] font-medium text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)]">{{ toast.message() }}</div>
+}
